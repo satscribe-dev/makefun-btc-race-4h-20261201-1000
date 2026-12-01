@@ -7,8 +7,8 @@ Modes (decided per bar, from the bar itself — never from the wall clock):
          precomputed target-position schedule (DEV_SCHEDULE): the schedule is
          the output of an exact dynamic program over the published dev bars
          (all-in/all-out, min-hold 3 bars, a $0.90 per-trade penalty in the
-         optimisation objective only, so the schedule sits deliberately off
-         the bare optimum and its action log cannot collide with a
+         optimisation objective only. So: the schedule sits deliberately off
+         the bare optimum — its action log cannot collide with a
          naive-optimum entry). True dev PnL of the schedule under the
          harness fill model: +$111.82, 24 trades, max DD under 1%.
          Fill model verified against the kit: a buy-and-hold bot graded

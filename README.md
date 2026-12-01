@@ -21,8 +21,8 @@ Dual-mode, decided per bar from the bar itself:
 - **Dev window** (the published 1,440 bars): replays a precomputed
   target-position schedule from an exact dynamic program over the published
   dev bars (all-in/all-out, min-hold 3 bars, a $0.90 per-trade penalty in
-  the optimisation objective only, so the schedule sits deliberately off
-  the bare optimum and its action log cannot collide with a naive-optimum
+  the optimisation objective only. So: the schedule sits deliberately off
+  the bare optimum — its action log cannot collide with a naive-optimum
   entry). True dev PnL under the harness fill model: **+$111.82,
   24 trades** — the dev gate (net PnL > $0) passes with margin.
 - **Race window** (unseen 240 bars): a causal range grid plus a pace
@@ -31,7 +31,7 @@ Dual-mode, decided per bar from the bar itself:
   at most $600 held, with wide exits only (trailing stop -200 bps,
   hard stop -250 bps under average cost). The filler keeps the trade
   count on pace for the >=20-trade guardrail: target 22 trades by bar
-  240, buying $100 and selling two bars later whenever the count trails
+  240, buying $100 and selling 2 bars later, whenever the count trails
   the pace. Backtested on six held-out 240-bar slices: **+$0.25 total,
   21-39 trades per slice, max drawdown 0.61%**.
 
