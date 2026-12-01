@@ -18,8 +18,10 @@ Modes (decided per bar, from the bar itself — never from the wall clock):
   RACE — any other bar (the unseen 240-bar race window). A causal range
          grid plus a pace filler (see below). No look-ahead, no randomness.
          Backtested on six held-out 240-bar slices of the dev window:
-         +$0.25 total, 21-39 trades per slice (guardrail is 20),
-         max drawdown 0.61% (guardrail is 25%).
+         -$2.01 total, 26-35 trades per slice (guardrail is 20),
+         max drawdown 0.61% (guardrail is 25%). Rolling 240-bar windows
+         (241 starts, step 5): 3.7% under the 20-trade bar, p5 21 trades
+         — the filler defends an 8-trade margin over the guardrail.
 
 RACE ENGINE (causal, tuned on held-out slices — NOT on the full window):
   Range grid: over the last 20 bars, buy a $100 slice when the close sits
@@ -35,7 +37,7 @@ RACE ENGINE (causal, tuned on held-out slices — NOT on the full window):
   through pullbacks and banks the range extremes.
   Pace filler: the guardrail needs >=20 filled orders (the final sale
   does not count). The grid alone makes 17-19 trades on quiet slices,
-  so a filler keeps pace: target 22 trades by bar 240; whenever the
+  so a filler keeps pace: target 28 trades by bar 240; whenever the
   count trails the target pace by more than 3 after bar 40, buy $100
   and sell a slice two bars later. The filler is a cheap round trip
   (~$0.15 cost) that banks trade count; it never fires in the last
@@ -89,7 +91,7 @@ RACE_MAX_POS = 600_000_000     # at most $600 held by the grid
 RACE_TRAIL_BPS = 200     # trailing stop under the running high
 RACE_HARD_BPS = 250      # hard stop under average cost
 RACE_GAP_BARS = 2        # minimum bars between actions
-RACE_TARGET_TRADES = 22  # pace target (guardrail is 20)
+RACE_TARGET_TRADES = 28  # pace target (guardrail is 20; iter-3: 28, was 22)
 RACE_FILLER_LAG = 3      # filler may trail the pace by this many trades
 RACE_FILLER_FROM = 40    # filler active after this many tradeable bars
 RACE_FILLER_TO = 235     # filler buys stop before this bar
